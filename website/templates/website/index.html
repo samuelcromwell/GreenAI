@@ -291,7 +291,7 @@
                             <div class="blog-two__image blog-three__image">
                                 <div class="image">
                                     {% if blog.thumbnail_img %}
-                                        <img src="{{ blog.thumbnail_img.url }}" alt="{{ blog.title }}" loading="lazy" decoding="async">
+                                        <img src="{{ blog.thumbnail_img.url }}?width=960" alt="{{ blog.title }}" loading="lazy" decoding="async">
                                     {% else %}
                                         <img src="{% static 'images/placeholder.svg' %}" alt="{{ blog.title }}" loading="lazy" decoding="async">
                                     {% endif %}

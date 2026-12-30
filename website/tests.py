@@ -86,3 +86,60 @@ assert result.getpixel((0, 0)) == {expected}
                     timeout=30,
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class UploadedImageTests(unittest.TestCase):
+    def test_production_media_previews_and_path_safety(self):
+        result = subprocess.run(
+            [sys.executable, "-c", """
+import io
+import os
+import tempfile
+from pathlib import Path
+os.environ['DJANGO_SETTINGS_MODULE'] = 'GreenAI.settings'
+os.environ['DJANGO_SECRET_KEY'] = 'isolated-media-test-key'
+os.environ['DJANGO_DEBUG'] = 'False'
+import django
+django.setup()
+from django.test import Client, override_settings
+from PIL import Image
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory)
+    media = root / 'media'
+    media.mkdir()
+    (media / 'footer_gallery').mkdir()
+    source = media / 'footer_gallery' / 'photo.jpg'
+    Image.new('RGB', (2400, 1600), 'green').save(source)
+    (root / 'private.jpg').write_bytes(source.read_bytes())
+    (media / 'secret.jpg').symlink_to(root / 'private.jpg')
+    (media / 'unsafe.html').write_text('<script>alert(1)</script>')
+    (media / 'fake.jpg').write_text('<script>alert(1)</script>')
+    with override_settings(MEDIA_ROOT=media, MEDIA_PREVIEW_ROOT=root / 'cache', ALLOWED_HOSTS=['testserver']):
+        client = Client()
+        url = '/media/footer_gallery/photo.jpg?width=240'
+        response = client.get(url)
+        assert response.status_code == 200
+        assert response['Content-Type'].startswith('image/')
+        etag = response['ETag']
+        data = b''.join(response.streaming_content)
+        response.close()
+        assert Image.open(io.BytesIO(data)).size == (240, 160)
+        assert source.exists()
+        assert len(list((root / 'cache').iterdir())) == 1
+        assert client.get(url, HTTP_IF_NONE_MATCH=etag).status_code == 304
+        assert client.head(url).status_code == 200
+        assert client.get('/media/footer_gallery/photo.jpg?width=99999').status_code == 404
+        for path in ('missing.jpg', '../private.jpg', 'secret.jpg', 'unsafe.html', 'fake.jpg'):
+            assert client.get('/media/' + path).status_code == 404, path
+        # An admin replacing an image must invalidate its cached preview.
+        Image.new('RGB', (2400, 1600), 'blue').save(source)
+        response = client.get(url, HTTP_IF_NONE_MATCH=etag)
+        assert response.status_code == 200
+        assert response['ETag'] != etag
+        response.close()
+"""],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)

@@ -19,8 +19,10 @@ from django.urls import path, include
 from website.views import contact, feedback, product_detail
 from django.conf import settings
 from django.conf.urls.static import static
+from website.media import uploaded_image
 
 urlpatterns = [
+    path('media/<path:path>', uploaded_image, name='uploaded_image'),
     path('admin/', admin.site.urls),
     path("", include("website.urls")),
     path('contact/', contact, name='contact'),

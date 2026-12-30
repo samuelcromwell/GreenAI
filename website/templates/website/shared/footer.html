@@ -91,7 +91,7 @@
                                 {% for image in images %}
                                 <div class="gallery-item">
                                     <a data-fancybox="gallery" href="{{ image.image.url }}">
-                                        <img src="{{ image.image.url }}" alt="{{ image.image.name }}" loading="lazy" class="footer-gallery-image" decoding="async">
+                                        <img src="{{ image.image.url }}?width=240" alt="{{ image.image.name }}" loading="lazy" class="footer-gallery-image" decoding="async" width="240" height="150">
                                         <div class="icon">
                                             <i class="fa-solid fa-plus"></i>
                                         </div>

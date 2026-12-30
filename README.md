@@ -81,6 +81,14 @@ The included `render.yaml` generates the secret when provisioning through a Rend
 Blueprint. A normal Git push to an existing service does not apply Blueprint
 environment variables; set the missing variable in that service's dashboard.
 
+Admin image uploads are served under `/media/`, with cached display previews.
+Original files remain in `MEDIA_ROOT`; `?width=240`, `480`, `960`, or `1600`
+selects the preview size. Configure `DJANGO_MEDIA_ROOT` to a persistent disk path
+for uploads that must survive Render redeployments. Copy existing `media/` files
+to that disk before switching the path. The default repository media directory
+restores the images already tracked in Git, but new admin uploads on Render's
+ephemeral filesystem do not survive a redeploy. Preview caches can be regenerated.
+
 ---
 
 ### 5. Run Migrations

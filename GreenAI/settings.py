@@ -152,7 +152,8 @@ STATICFILES_DIRS = [
 ]
 
 MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_ROOT = os.getenv('DJANGO_MEDIA_ROOT', os.path.join(BASE_DIR, 'media'))
+MEDIA_PREVIEW_ROOT = os.getenv('DJANGO_MEDIA_PREVIEW_ROOT', os.path.join(BASE_DIR, '.cache', 'media-previews'))
 
 TIME_ZONE = 'Africa/Nairobi'
 
