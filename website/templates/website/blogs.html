@@ -3,7 +3,7 @@
 {% load static %}
 <style>
     .page-banner.bg-image {
-        background-image: url("https://res.cloudinary.com/dhgcuzl2x/image/upload/v1744882491/blog_eqkqso.jpg");
+        background-image: url("https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_1600/v1744882491/blog_eqkqso.jpg");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
@@ -40,9 +40,9 @@
                         <div class="blog-two__image mb-85">
                             <div class="image">
                                 {% if blog.thumbnail_img %}
-                                    <img src="{{ blog.thumbnail_img.url }}" alt="{{ blog.title }}" loading="lazy">
+                                    <img src="{{ blog.thumbnail_img.url }}" alt="{{ blog.title }}" loading="lazy" decoding="async">
                                 {% else %}
-                                    <img src="{% static 'images/blog/default.jpg' %}" alt="{{ blog.title }}" loading="lazy">
+                                    <img src="{% static 'images/placeholder.svg' %}" alt="{{ blog.title }}" loading="lazy" decoding="async">
                                 {% endif %}
                                 <div class="blog-two__info">
                                     <h4>{{ blog.time|date:"d" }} <br> {{ blog.time|date:"F" }}</h4>

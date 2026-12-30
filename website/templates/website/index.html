@@ -1,18 +1,21 @@
 {% extends 'website/base.html' %}
+{% load static %}
+{% block preload %}
+<link rel="preload" as="image" href="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_960/v1744809576/banner1_dznl3y.jpg"
+      imagesrcset="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_640/v1744809576/banner1_dznl3y.jpg 640w, https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_960/v1744809576/banner1_dznl3y.jpg 960w, https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_1280/v1744809576/banner1_dznl3y.jpg 1280w"
+      imagesizes="(max-width: 1199px) 100vw, 44vw" fetchpriority="high">
+{% endblock %}
 
 {% block content %}
 {% load static %}
 <style>
 .content.bg-image {
-            background-image: url("https://res.cloudinary.com/dhgcuzl2x/image/upload/v1744810064/customer_care_fozffk.jpg");
             background-size: cover;
             background-position: center;
             color: white; /* Ensure text is readable on the background */
         }
 </style>
 <!-- Add necessary scripts -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script>
     function onSubmit(token) {
         $.ajaxSetup({
@@ -34,7 +37,7 @@
                 if (response.status === 'success') {
                     $('#form-messages').html('<p style="color: green;">Your message has been recorded! We will get back to you soon.</p>');
                     $('#contact_form')[0].reset();
-                    grecaptcha.reset();
+                    window.greenAIResetCaptcha('#contact_form');
                 } else {
                     $('#form-messages').html('<p style="color: red;">An error occurred. Please try again.</p>');
                 }
@@ -57,10 +60,10 @@
         });
     }
 
-    $(document).ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
         $('#contact_form').on('submit', function(e) {
             e.preventDefault();
-            grecaptcha.execute();
+            window.greenAIExecuteCaptcha('#contact_form');
         });
 
         window.onSubmit = onSubmit; // Make onSubmit function available globally
@@ -70,22 +73,34 @@
         <!-- Banner area start here -->
         <section class="banner-two bor-bottom">
             <div class="banner-two__shape-left wow slideInLeft d-none d-xl-block" data-wow-duration="1s"
-                data-wow-delay="1s"><img src="{% static 'images/shape/banner-shape-left.png' %}" alt="shape" loading="lazy"></div>
+                data-wow-delay="1s"><img src="{% static 'images/shape/banner-shape-left.png' %}" alt="shape" loading="lazy" decoding="async"></div>
             <div class="banner-two__shape-right wow slideInRight d-none d-xl-block" data-wow-duration="1.2s"
-                data-wow-delay="1.2s"><img src="{% static 'images/shape/banner-shape-right.png' %}" alt="shape" loading="lazy">
+                data-wow-delay="1.2s"><img src="{% static 'images/shape/banner-shape-right.png' %}" alt="shape" loading="lazy" decoding="async">
             </div>
             <div class="swiper banner-two__slider">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
-                        <div class="banner-two__image bg-image" data-background="https://res.cloudinary.com/dhgcuzl2x/image/upload/v1744809576/banner1_dznl3y.jpg">
+                        <div class="banner-two__image">
+                            <img src="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_960/v1744809576/banner1_dznl3y.jpg"
+                                 srcset="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_640/v1744809576/banner1_dznl3y.jpg 640w, https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_960/v1744809576/banner1_dznl3y.jpg 960w, https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_1280/v1744809576/banner1_dznl3y.jpg 1280w"
+                                 sizes="(max-width: 1199px) 100vw, 44vw"
+                                 alt="" fetchpriority="high" loading="eager" decoding="async">
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="banner-two__image bg-image" data-background="https://res.cloudinary.com/dhgcuzl2x/image/upload/v1744809575/banner2_djdgka.jpg">
+                        <div class="banner-two__image">
+                            <img src="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_960/v1744809575/banner2_djdgka.jpg"
+                                 srcset="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_640/v1744809575/banner2_djdgka.jpg 640w, https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_960/v1744809575/banner2_djdgka.jpg 960w, https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_1280/v1744809575/banner2_djdgka.jpg 1280w"
+                                 sizes="(max-width: 1199px) 100vw, 44vw"
+                                 alt="" loading="lazy" fetchpriority="low" decoding="async">
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="banner-two__image bg-image" data-background="https://res.cloudinary.com/dhgcuzl2x/image/upload/v1744809583/banner3_xckub9.jpg">
+                        <div class="banner-two__image">
+                            <img src="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_960/v1744809583/banner3_xckub9.jpg"
+                                 srcset="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_640/v1744809583/banner3_xckub9.jpg 640w, https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_960/v1744809583/banner3_xckub9.jpg 960w, https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_1280/v1744809583/banner3_xckub9.jpg 1280w"
+                                 sizes="(max-width: 1199px) 100vw, 44vw"
+                                 alt="" loading="lazy" fetchpriority="low" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -145,16 +160,16 @@
         <!-- About area start here -->
         <section class="about-two pt-130 pb-130">
             <div class="about-two__shape-left d-none d-md-block sway_Y__animation">
-                <img src="{% static 'images/shape/about-two-shape-left.png' %}" alt="shape" loading="lazy">
+                <img src="{% static 'images/shape/about-two-shape-left.png' %}" alt="shape" loading="lazy" decoding="async">
             </div>
             <div class="about-two__shape-right d-none d-md-block bobble__animation">
-                <img src="{% static 'images/shape/about-two-shape-right.png' %}" alt="shape" loading="lazy">
+                <img src="{% static 'images/shape/about-two-shape-right.png' %}" alt="shape" loading="lazy" decoding="async">
             </div>
             <div class="container">
                 <div class="row g-4 align-items-center">
                     <div class="col-xl-6">
                         <div class="about-two__image">
-                            <img src="https://res.cloudinary.com/dhgcuzl2x/image/upload/v1744809814/greenbuilding_vi8m8m.jpg" alt="image" loading="lazy">
+                            <img src="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_960/v1744809814/greenbuilding_vi8m8m.jpg" alt="image" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="col-xl-6">
@@ -216,9 +231,9 @@
             <div class="container">
                 <div class="row g-4">
                     <div class="col-lg-6">
-                        <div class="content bg-image">
+                        <div class="content bg-image" data-background="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_1600/v1744810064/customer_care_fozffk.jpg">
                             <h2>Have a question for us? <br> Let's talk.</h2>
-                            <div class="arry"><img src="{% static 'images/icon/arry.png' %}" alt="" loading="lazy"></div>
+                            <div class="arry"><img src="{% static 'images/icon/arry.png' %}" alt="" loading="lazy" decoding="async"></div>
                             <ul>
                                 <li><a href="https://www.google.com/maps/d/viewer?mid=1UZ57Drfs3SGrTgh6mrYjQktu6uY&amp;hl=en_US&amp;ll=18.672105000000013%2C105.68673800000003&amp;z=17" target="_blank"><i class="fa-solid fa-location-dot"></i>Westport Industrial City</a></li>
                                 <li><a href="tel:1-732-798-0976"><i class="fa-solid fa-phone-volume"></i>+254 712 345 678</a></li>
@@ -276,9 +291,9 @@
                             <div class="blog-two__image blog-three__image">
                                 <div class="image">
                                     {% if blog.thumbnail_img %}
-                                        <img src="{{ blog.thumbnail_img.url }}" alt="{{ blog.title }}" loading="lazy">
+                                        <img src="{{ blog.thumbnail_img.url }}" alt="{{ blog.title }}" loading="lazy" decoding="async">
                                     {% else %}
-                                        <img src="{% static 'images/blog/default.jpg' %}" alt="{{ blog.title }}" loading="lazy">
+                                        <img src="{% static 'images/placeholder.svg' %}" alt="{{ blog.title }}" loading="lazy" decoding="async">
                                     {% endif %}
                                     <div class="blog-two__info">
                                         <h4>{{ blog.time|date:"d"}} <br> {{ blog.time|date:"F" }}</h4>

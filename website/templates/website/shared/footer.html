@@ -1,7 +1,4 @@
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
     <!-- Meta tags and other head content -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
     <style>
@@ -38,8 +35,6 @@
             display: block; /* Show icon on hover */
         }
     </style>
-</head>
-<body>
     <!-- Footer area start here -->
     <footer class="footer bg-image" data-background="{% static 'images/bg/footer-bg.jpg' %}">
         <div class="container">
@@ -96,7 +91,7 @@
                                 {% for image in images %}
                                 <div class="gallery-item">
                                     <a data-fancybox="gallery" href="{{ image.image.url }}">
-                                        <img src="{{ image.image.url }}" alt="{{ image.image.name }}" loading="lazy" class="footer-gallery-image">
+                                        <img src="{{ image.image.url }}" alt="{{ image.image.name }}" loading="lazy" class="footer-gallery-image" decoding="async">
                                         <div class="icon">
                                             <i class="fa-solid fa-plus"></i>
                                         </div>
@@ -121,7 +116,4 @@
         </div>
     </footer>
     <!-- Footer area end here -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
-</body>
-</html>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>

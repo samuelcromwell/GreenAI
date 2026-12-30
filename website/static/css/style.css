@@ -31,7 +31,6 @@ CSS TABLE OF CONTENTS
     4.04 --> footer
 
 ------------------------------------------------------------------*/
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
 :root {
   --inter: "Inter", sans-serif;
   --primary-color: #4baf47;
@@ -4225,7 +4224,7 @@ input {
 }
 .testimonial-two__image::after {
   position: absolute;
-  content: url(../images/testimonial/testimonial-line.png);
+  content: none;
   left: -80px;
   top: 5px;
 }
@@ -5337,7 +5336,7 @@ input {
 }
 .contact .content {
   color: var(--white);
-  /* background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(../images/contact/01.jpg); */
+  /* background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), none; */
   padding: 40px 30px;
 }
 .contact .content h2 {
@@ -6888,5 +6887,20 @@ input {
 @media screen and (max-width: 767px) {
   .footer-two__item {
     padding-left: 30px;
+  }
+}
+
+/* Hero photos are discoverable in HTML before slider initialization. */
+.banner-two__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

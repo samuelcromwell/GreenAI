@@ -18,7 +18,7 @@ def index(request):
     else:
         form = ContactForm()
     # Fetch the latest 3 blog posts
-    blogs = Blog.objects.order_by('-time')[:3]
+    blogs = Blog.objects.only('title', 'thumbnail_img', 'slug', 'time').order_by('-time')[:3]
 
     return render(request, 'website/index.html', {'form': form, 'blogs': blogs})
 

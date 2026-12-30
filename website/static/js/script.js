@@ -703,12 +703,23 @@ CSS TABLE OF CONTENTS
 	// Isotope area end here ***
 
 	// Background image date area start here ***
-	$("[data-background").each(function () {
-		$(this).css(
-			"background-image",
-			"url( " + $(this).attr("data-background") + "  )"
-		);
-	});
+	const backgrounds = document.querySelectorAll("[data-background]");
+	const loadBackground = element => {
+		element.style.backgroundImage = 'url("' + element.dataset.background + '")';
+	};
+	if ("IntersectionObserver" in window) {
+		const observer = new IntersectionObserver(entries => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					loadBackground(entry.target);
+					observer.unobserve(entry.target);
+				}
+			});
+		}, {rootMargin: "300px"});
+		backgrounds.forEach(element => observer.observe(element));
+	} else {
+		backgrounds.forEach(loadBackground);
+	}
 	// Background image date area end here ***
 
 	// Video popup area start here ***

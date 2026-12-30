@@ -4,7 +4,7 @@
 {% load humanize %}
 <style>
         .page-banner.bg-image {
-            background-image: url("https://res.cloudinary.com/dhgcuzl2x/image/upload/v1744881240/sustainability_pkcxbw.jpg");
+            background-image: url("https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_1600/v1744881240/sustainability_pkcxbw.jpg");
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -101,7 +101,7 @@
                     <!-- Image and Content for each sustainability item -->
                     <div class="col-xxl-3 wow fadeInDown col-lg-6" data-wow-duration="1.2s" data-wow-delay=".2s">
                         <div class="project-five__image">
-                            <img src="{{ item.thumbnail_img.url }}" alt="{{ item.title }}" loading="lazy">
+                            <img src="{{ item.thumbnail_img.url }}" alt="{{ item.title }}" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="col-xxl-3 wow fadeInDown col-lg-6" data-wow-duration="1.4s" data-wow-delay=".4s">
@@ -131,7 +131,7 @@
         <!-- achievement area start here -->
         <section class="achievement-five mt-130 mb-130">
             <div class="container">
-                <div class="achievement-five__wrp bg-image" data-background="https://res.cloudinary.com/dhgcuzl2x/image/upload/v1744880852/CSR_nwyqrh.jpg">
+                <div class="achievement-five__wrp bg-image" data-background="https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_1600/v1744880852/CSR_nwyqrh.jpg">
                     <div class="row g-4 align-items-center justify-content-between">
                         <div class="col-lg-5">
                             <div class="achievement-five__item">
@@ -151,7 +151,7 @@
                         {% endfor %}
                     </div>
                     {% comment %} <div class="achievement-five__bg-overlay">
-                        <img src="{% static 'images/bg/achievement-bg-image.jpg' %}" alt="">
+                        <img src="{% static 'images/bg/achievement-bg.jpg' %}" alt="">
                     </div> {% endcomment %}
                 </div>
             </div>

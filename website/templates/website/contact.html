@@ -4,7 +4,7 @@
 {% load static %}
 <style>
     .page-banner.bg-image {
-        background-image: url("https://res.cloudinary.com/dhgcuzl2x/image/upload/v1744883130/contact_q84wka.jpg");
+        background-image: url("https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_1600/v1744883130/contact_q84wka.jpg");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
@@ -16,15 +16,13 @@
         padding-bottom: 130px;
     }
     .content.bg-image {
-        background-image: url("https://res.cloudinary.com/dhgcuzl2x/image/upload/v1744810064/customer_care_fozffk.jpg");
+        background-image: url("https://res.cloudinary.com/dhgcuzl2x/image/upload/f_auto,q_auto,c_limit,w_1600/v1744810064/customer_care_fozffk.jpg");
         background-size: cover;
         background-position: center;
         color: white; /* Ensure text is readable on the background */
     }
 </style>
 <!-- Add necessary scripts -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script>
     function onSubmit(token) {
         $.ajaxSetup({
@@ -46,7 +44,7 @@
                 if (response.status === 'success') {
                     $('#form-messages').html('<p style="color: green;">Your message has been recorded! We will get back to you soon.</p>');
                     $('#contact_form')[0].reset();
-                    grecaptcha.reset();
+                    window.greenAIResetCaptcha('#contact_form');
                     // Clear the message after 5 seconds
                     setTimeout(function() {
                         $('#form-messages').html('');
@@ -81,10 +79,10 @@
         });
     }
 
-    $(document).ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
         $('#contact_form').on('submit', function(e) {
             e.preventDefault();
-            grecaptcha.execute();
+            window.greenAIExecuteCaptcha('#contact_form');
         });
 
         window.onSubmit = onSubmit; // Make onSubmit function available globally
@@ -110,7 +108,7 @@
                 <div class="col-lg-6">
                     <div class="content bg-image">
                         <h2>Have a question for us? <br> Let's talk.</h2>
-                        <div class="arry"><img src="{% static 'images/icon/arry.png' %}" alt="image" loading="lazy"></div>
+                        <div class="arry"><img src="{% static 'images/icon/arry.png' %}" alt="image" loading="lazy" decoding="async"></div>
                         <ul>
                             <li><a href="https://www.google.com/maps/d/viewer?mid=1UZ57Drfs3SGrTgh6mrYjQktu6uY&amp;hl=en_US&amp;ll=18.672105000000013%2C105.68673800000003&amp;z=17" target="_blank"><i class="fa-solid fa-location-dot"></i>Westport Industrial City</a></li>
                             <li><a href="tel:1-732-798-0976"><i class="fa-solid fa-phone-volume"></i>+254 712 345 678</a></li>

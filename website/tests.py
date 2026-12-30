@@ -15,8 +15,12 @@ os.environ['DJANGO_DEBUG'] = 'False'
 import django
 django.setup()
 from django.conf import settings
+from django.contrib.staticfiles.storage import staticfiles_storage
 from django.core.management import call_command
 from django.test import Client, override_settings
+from django.template.loader import render_to_string
+from website.forms import ContactForm, SubscribeForm
+from html.parser import HTMLParser
 with tempfile.TemporaryDirectory() as root:
     with override_settings(STATIC_ROOT=root, ALLOWED_HOSTS=['testserver']):
         assert settings.DEBUG is False
@@ -32,6 +36,30 @@ with tempfile.TemporaryDirectory() as root:
             assert response.status_code == 200, (path, response.status_code)
             assert response['Content-Type'].split(';')[0] == content_type
             response.close()
+        # Versioned assets can be cached across visits without stale CSS/JS.
+        versioned = staticfiles_storage.url('css/style.css')
+        assert versioned != '/static/css/style.css'
+        response = client.get(versioned, HTTP_ACCEPT_ENCODING='gzip')
+        assert response.status_code == 200
+        assert 'immutable' in response['Cache-Control']
+        assert response['Content-Encoding'] == 'gzip'
+        response.close()
+        html = render_to_string('website/index.html', {
+            'form': ContactForm(), 'subscribe_form': SubscribeForm(),
+            'blogs': [], 'images': [],
+        })
+        class Scripts(HTMLParser):
+            sources = []
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == 'script' and 'src' in attrs:
+                    self.sources.append(attrs['src'])
+                    assert 'defer' in attrs
+        scripts = Scripts()
+        scripts.feed(html)
+        assert len([src for src in scripts.sources if '/jquery-' in src]) == 1
+        assert not any('recaptcha/api.js' in src for src in scripts.sources)
+        assert 'fetchpriority="high"' in html
 """],
             capture_output=True,
             text=True,
