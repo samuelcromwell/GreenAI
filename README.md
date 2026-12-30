@@ -47,6 +47,15 @@ Make sure you're inside the virtual environment, then run:
 pip install -r requirements.txt
 ```
 
+Pillow is temporarily pinned to upstream commit
+`f1d7ae17507a9131ee5f7599dd045a6ef4d40e08` to fix
+[GHSA-rr9w-vmjp-9cg9](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9).
+This builds Pillow from source and requires a C compiler, Python development
+headers, and JPEG/zlib development libraries (on Ubuntu: `build-essential
+python3-dev libjpeg-dev zlib1g-dev`). Replace the source pin with `pillow==13.1.0`
+once that fixed release is available on the package index. Run the crash regression
+with `python -m unittest website.tests`.
+
 Copy `.env.example` to `.env` and set `DJANGO_SECRET_KEY` to a new random value before running Django. You can generate one with:
 
 ```bash

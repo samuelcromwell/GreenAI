@@ -8,7 +8,8 @@ django-js-asset==5.0.0
 django-tinymce==5.0.0
 gunicorn==27.0.1
 packaging==26.4
-pillow==13.0.0
+# GHSA-rr9w-vmjp-9cg9: upstream fix until Pillow 13.1.0 is published.
+pillow @ https://github.com/python-pillow/Pillow/archive/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08.tar.gz
 python-dotenv==1.2.4
 sqlparse==0.6.1
 whitenoise==6.12.0
