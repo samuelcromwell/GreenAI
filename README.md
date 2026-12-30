@@ -68,6 +68,19 @@ Credentials previously committed to this repository must be revoked and replaced
 
 After updating dependencies, run `python -m pip check`, `python manage.py check`, and `python manage.py test`. Audit the pinned requirements with `pip-audit -r requirements.txt` before deployment.
 
+### Render deployment
+
+For an existing Render service, open **Environment**, add `DJANGO_SECRET_KEY`
+using a generated random value, and select **Save, rebuild, and deploy**. Generate
+the value locally with `python -c "import secrets; print(secrets.token_urlsafe(64))"`.
+Keep this value persistent across deployments. Set `DJANGO_DEBUG=False` and add
+any custom domains to `DJANGO_ALLOWED_HOSTS` (comma-separated). The Render service
+hostname is allowed automatically.
+
+The included `render.yaml` generates the secret when provisioning through a Render
+Blueprint. A normal Git push to an existing service does not apply Blueprint
+environment variables; set the missing variable in that service's dashboard.
+
 ---
 
 ### 5. Run Migrations
