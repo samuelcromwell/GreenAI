@@ -17,24 +17,28 @@ cd GreenAI
 
 ### 2. Create a Virtual Environment
 
-Use Python 3.11 or newer and `venv` to manage your Python dependencies:
+Use Python 3.12 or newer and `venv` to manage your Python dependencies:
 
 ```bash
-python3 -m venv env
+python3 -m venv .venv
 ```
 
 ---
+
+The VS Code workspace uses `.venv` for Python imports and terminal activation.
+If VS Code previously selected another interpreter, run **Python: Select
+Interpreter** and choose this project’s `.venv`, then reload the window.
 
 ### 3. Activate the Virtual Environment
 
 - On **Linux/macOS**:
   ```bash
-  source env/bin/activate
+  source .venv/bin/activate
   ```
 
 - On **Windows**:
   ```cmd
-  .\env\Scripts\activate
+  .\.venv\Scripts\activate
   ```
 
 ---
@@ -200,3 +204,19 @@ Feel free to open issues or contribute via pull requests.
 
 © 2025 GreenAI — Built by [Samuel Cromwell Musa](https://github.com/samuelcromwell)
 
+
+### Footer and news image previews
+
+Footer and news uploads saved in admin now prepare their display previews before
+visitors request them. News cards select 480px or 960px previews according to the
+screen size; footer thumbnails keep their compact 240px previews. Originals
+are preserved. Saving an image takes slightly longer while previews are encoded.
+
+After deployment, prepare existing uploads with:
+
+```bash
+python manage.py warm_image_previews
+```
+
+Run this again if the preview cache is cleared. Keep `DJANGO_MEDIA_PREVIEW_ROOT`
+on persistent storage to preserve prepared previews across restarts.

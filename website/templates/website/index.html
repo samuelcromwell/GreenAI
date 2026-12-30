@@ -291,7 +291,7 @@
                             <div class="blog-two__image blog-three__image">
                                 <div class="image">
                                     {% if blog.thumbnail_img %}
-                                        <img src="{{ blog.thumbnail_img.url }}?width=960" alt="{{ blog.title }}" loading="lazy" decoding="async">
+                                        <img src="{{ blog.thumbnail_img.url }}?width=480" srcset="{{ blog.thumbnail_img.url }}?width=480 480w, {{ blog.thumbnail_img.url }}?width=960 960w" sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1199px) 45vw, 400px" alt="{{ blog.title }}" loading="lazy" decoding="async">
                                     {% else %}
                                         <img src="{% static 'images/placeholder.svg' %}" alt="{{ blog.title }}" loading="lazy" decoding="async">
                                     {% endif %}

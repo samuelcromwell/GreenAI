@@ -131,6 +131,39 @@ with tempfile.TemporaryDirectory() as directory:
         assert client.get('/media/footer_gallery/photo.jpg?width=99999').status_code == 404
         for path in ('missing.jpg', '../private.jpg', 'secret.jpg', 'unsafe.html', 'fake.jpg'):
             assert client.get('/media/' + path).status_code == 404, path
+        # Preparing an upload removes image encoding from the visitor's request.
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from django.contrib import admin
+        from website.admin import FooterGalleryAdmin, BlogAdmin
+        from website.models import FooterGallery, Blog
+        from website.media import warm_image_previews
+        from django.core.management import call_command
+        field = SimpleNamespace(name='footer_gallery/photo.jpg')
+        for admin_class, model, field_name, widths in (
+            (FooterGalleryAdmin, FooterGallery, 'image', (240, 1600)),
+            (BlogAdmin, Blog, 'thumbnail_img', (480, 960, 1600)),
+        ):
+            obj = SimpleNamespace(**{field_name: field})
+            with patch.object(admin.ModelAdmin, 'save_model'), patch('website.media.warm_image_previews') as warm:
+                instance = admin_class(model, admin.site)
+                instance.save_model(None, obj, SimpleNamespace(changed_data=[field_name]), True)
+                warm.assert_called_once_with(field, widths)
+                warm.reset_mock()
+                instance.save_model(None, obj, SimpleNamespace(changed_data=['title']), True)
+                warm.assert_not_called()
+        warm_image_previews(field, (240, 1600))
+        with patch('website.media.Image.open', side_effect=AssertionError('Preview should be cached')):
+            for width in (240, 1600):
+                response = client.get('/media/footer_gallery/photo.jpg?width=' + str(width))
+                assert response.status_code == 200
+                response.close()
+        with patch.object(FooterGallery.objects, 'only') as footer_rows, patch.object(Blog.objects, 'only') as blog_rows:
+            footer_rows.return_value.iterator.return_value = [SimpleNamespace(image=field)]
+            blog_rows.return_value.iterator.return_value = [SimpleNamespace(thumbnail_img=field)]
+            output = io.StringIO()
+            call_command('warm_image_previews', stdout=output)
+            assert 'Prepared 2 images; 0 failed.' in output.getvalue()
         # An admin replacing an image must invalidate its cached preview.
         Image.new('RGB', (2400, 1600), 'blue').save(source)
         response = client.get(url, HTTP_IF_NONE_MATCH=etag)

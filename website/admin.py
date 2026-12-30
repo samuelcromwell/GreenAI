@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.http import Http404
 from django import forms
 from .models import Contact, TeamMember, Subscriber, FooterGallery, Blog, FAQ, Investor, Product, Review, Sustainability, CSR, Initiative, CaseStudy, Solution, Opportunity, Feedback, Knowledge, Whitepaper
 from .forms import ContactForm
@@ -50,8 +51,25 @@ class TeamMemberAdmin(admin.ModelAdmin):
 class SubscriberAdmin(admin.ModelAdmin):
     list_display = ('email', 'subscribed_at')
 
+class ImagePreviewAdminMixin:
+    """Pay preview encoding cost on upload, before visitors request the image."""
+    preview_field = 'image'
+    preview_widths = (240, 1600)
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if not change or self.preview_field in form.changed_data:
+            from .media import warm_image_previews
+            try:
+                warm_image_previews(getattr(obj, self.preview_field), self.preview_widths)
+            except (OSError, ValueError, Http404):
+                # Keep the upload usable if the preview disk is temporarily unavailable.
+                import logging
+                logging.getLogger(__name__).exception('Could not prepare uploaded image previews')
+
+
 @admin.register(FooterGallery)
-class FooterGalleryAdmin(admin.ModelAdmin):
+class FooterGalleryAdmin(ImagePreviewAdminMixin, admin.ModelAdmin):
     list_display = ('id', 'image')
 
 
@@ -62,7 +80,9 @@ class BlogAdminForm(forms.ModelForm):
         model = Blog
         fields = "__all__"
 
-class BlogAdmin(admin.ModelAdmin):
+class BlogAdmin(ImagePreviewAdminMixin, admin.ModelAdmin):
+    preview_field = 'thumbnail_img'
+    preview_widths = (480, 960, 1600)
     form = BlogAdminForm
 
 admin.site.register(Blog, BlogAdmin)
